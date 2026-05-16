@@ -1,0 +1,47 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "lists": {
+      ".read": false,
+      ".write": false,
+
+      "$listId": {
+        ".read": "$listId.length >= 16",
+        ".write": "$listId.length >= 16 && (!data.exists() || newData.exists())",
+
+        "tasks": {
+          "$taskId": {
+            ".validate": "newData.hasChildren(['id', 'text', 'done', 'order'])",
+            "id":        { ".validate": "newData.isString() && newData.val().length <= 32" },
+            "text":      { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "done":      { ".validate": "newData.isBoolean()" },
+            "doneBy":    { ".validate": "newData.isString() || newData.val() === null" },
+            "order":     { ".validate": "newData.isNumber()" },
+            "createdAt": { ".validate": "newData.isNumber()" },
+            "$other":    { ".validate": false }
+          }
+        },
+
+        "shareLinks": {
+          "$linkId": {
+            ".validate": "newData.hasChildren(['id', 'listId', 'mode', 'url', 'createdAt', 'active'])",
+            "id":        { ".validate": "newData.isString()" },
+            "listId":    { ".validate": "newData.isString()" },
+            "mode":      { ".validate": "newData.val() === 'read-only' || newData.val() === 'tick-only' || newData.val() === 'collaborative'" },
+            "url":       { ".validate": "newData.isString()" },
+            "createdAt": { ".validate": "newData.isNumber()" },
+            "active":    { ".validate": "newData.isBoolean()" },
+            "$other":    { ".validate": false }
+          }
+        },
+
+        "id":        { ".validate": "newData.isString()" },
+        "name":      { ".validate": "newData.isString() && newData.val().length <= 30" },
+        "updatedAt": { ".validate": "newData.isNumber()" },
+        "$other":    { ".validate": false }
+      }
+    }
+  }
+}

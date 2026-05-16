@@ -1,26 +1,129 @@
+/*
+ * app/globals.css
+ * Tailwind v4 base + custom theme variables. Five named themes set on [data-theme]
+ * on the <html> element. Smooth transitions on theme switch.
+ */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--theme-body-bg);
+  --color-foreground: var(--theme-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Theme tokens ---------- */
+
+:root,
+[data-theme="midnight"] {
+  --theme-header-bg: #26215C;
+  --theme-accent: #534AB7;
+  --theme-body-bg: #EEEDFE;
+  --theme-footer-bg: #FFFFFF;
+  --theme-text: #1B1535;
+  --theme-text-muted: #5F5985;
+  --theme-divider: #D5D2F0;
+  --theme-tab-bg: rgba(255, 255, 255, 0.10);
+  --theme-hover: rgba(83, 74, 183, 0.10);
+  --theme-task-bg: #FFFFFF;
+  --theme-input-bg: #FFFFFF;
+  --theme-badge-bg: #D5D2F0;
+}
+
+[data-theme="forest"] {
+  --theme-header-bg: #085041;
+  --theme-accent: #1D9E75;
+  --theme-body-bg: #E1F5EE;
+  --theme-footer-bg: #FFFFFF;
+  --theme-text: #0B2A22;
+  --theme-text-muted: #41695E;
+  --theme-divider: #BFE2D5;
+  --theme-tab-bg: rgba(255, 255, 255, 0.10);
+  --theme-hover: rgba(29, 158, 117, 0.10);
+  --theme-task-bg: #FFFFFF;
+  --theme-input-bg: #FFFFFF;
+  --theme-badge-bg: #BFE2D5;
+}
+
+[data-theme="coral"] {
+  --theme-header-bg: #4A1B0C;
+  --theme-accent: #993C1D;
+  --theme-body-bg: #FAECE7;
+  --theme-footer-bg: #FFFFFF;
+  --theme-text: #2C0F06;
+  --theme-text-muted: #80493A;
+  --theme-divider: #ECCBBE;
+  --theme-tab-bg: rgba(255, 255, 255, 0.10);
+  --theme-hover: rgba(153, 60, 29, 0.10);
+  --theme-task-bg: #FFFFFF;
+  --theme-input-bg: #FFFFFF;
+  --theme-badge-bg: #ECCBBE;
+}
+
+[data-theme="silver"] {
+  --theme-header-bg: #444441;
+  --theme-accent: #888780;
+  --theme-body-bg: #F1EFE8;
+  --theme-footer-bg: #FFFFFF;
+  --theme-text: #2A2926;
+  --theme-text-muted: #6E6D67;
+  --theme-divider: #D9D6CB;
+  --theme-tab-bg: rgba(255, 255, 255, 0.10);
+  --theme-hover: rgba(136, 135, 128, 0.15);
+  --theme-task-bg: #FFFFFF;
+  --theme-input-bg: #FFFFFF;
+  --theme-badge-bg: #D9D6CB;
+}
+
+[data-theme="golden"] {
+  --theme-header-bg: #412402;
+  --theme-accent: #BA7517;
+  --theme-body-bg: #FAEEDA;
+  --theme-footer-bg: #FFFFFF;
+  --theme-text: #2A1801;
+  --theme-text-muted: #7A5A2E;
+  --theme-divider: #EAD3B0;
+  --theme-tab-bg: rgba(255, 255, 255, 0.10);
+  --theme-hover: rgba(186, 117, 23, 0.10);
+  --theme-task-bg: #FFFFFF;
+  --theme-input-bg: #FFFFFF;
+  --theme-badge-bg: #EAD3B0;
+}
+
+/* ---------- Base ---------- */
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  background: var(--theme-body-bg);
+  color: var(--theme-text);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--theme-body-bg);
+  color: var(--theme-text);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbars on the mobile tab strip while keeping scroll behaviour */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Improve focus visibility consistently */
+:focus-visible {
+  outline-offset: 2px;
 }

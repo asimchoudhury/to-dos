@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://claude.ai/chat/af123cdf-0f97-4e9f-a770-781d5ea450dd
+HostUrl=https://claude.ai/api/organizations/4f2ee1d6-dd7e-4c45-a2f8-0a7c32b5dcce/conversations/af123cdf-0f97-4e9f-a770-781d5ea450dd/wiggle/download-file?path=%2Fmnt%2Fuser-data%2Foutputs%2FCLAUDE_CODE_PROMPT.md
